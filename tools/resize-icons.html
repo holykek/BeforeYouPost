@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Resize extension icons</title>
+  <style>
+    body { font-family: system-ui, sans-serif; padding: 24px; max-width: 480px; }
+    h1 { font-size: 1.1rem; }
+    input[type="file"] { margin: 12px 0; display: block; }
+    button { padding: 10px 16px; background: #1a73e8; color: #fff; border: none; border-radius: 8px; cursor: pointer; }
+    button:disabled { opacity: 0.6; cursor: not-allowed; }
+    .preview { display: flex; gap: 16px; margin: 16px 0; align-items: flex-end; }
+    .preview div { text-align: center; font-size: 12px; color: #666; }
+    .preview canvas { display: block; border: 1px solid #ddd; margin-bottom: 4px; }
+    p { font-size: 14px; color: #444; }
+  </style>
+</head>
+<body>
+  <h1>BeforeYouPost – icon resizer</h1>
+  <p>Choose your icon image (e.g. <code>icons/icon128.png</code>). This page will create 16×16, 48×48, and 128×128 PNGs. Save them into the <code>icons</code> folder and reload the extension.</p>
+  <input type="file" id="file" accept="image/*">
+  <div class="preview" id="preview" hidden></div>
+  <button id="btn" disabled>Download icon16.png, icon48.png, icon128.png</button>
+
+  <script>
+    const sizes = [16, 48, 128];
+    const fileInput = document.getElementById('file');
+    const preview = document.getElementById('preview');
+    const btn = document.getElementById('btn');
+
+    fileInput.addEventListener('change', function () {
+      const file = this.files[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = function () {
+        preview.innerHTML = '';
+        sizes.forEach(function (size) {
+          const c = document.createElement('canvas');
+          c.width = size;
+          c.height = size;
+          const ctx = c.getContext('2d');
+          ctx.drawImage(img, 0, 0, size, size);
+          const wrap = document.createElement('div');
+          wrap.innerHTML = size + '×' + size;
+          wrap.insertBefore(c, wrap.firstChild);
+          preview.appendChild(wrap);
+        });
+        preview.hidden = false;
+        btn.disabled = false;
+        window._img = img;
+      };
+      img.src = URL.createObjectURL(file);
+    });
+
+    btn.addEventListener('click', function () {
+      if (!window._img) return;
+      sizes.forEach(function (size) {
+        const c = document.createElement('canvas');
+        c.width = size;
+        c.height = size;
+        const ctx = c.getContext('2d');
+        ctx.drawImage(window._img, 0, 0, size, size);
+        c.toBlob(function (blob) {
+          const a = document.createElement('a');
+          a.download = 'icon' + size + '.png';
+          a.href = URL.createObjectURL(blob);
+          a.click();
+          URL.revokeObjectURL(a.href);
+        }, 'image/png');
+      });
+    });
+  </script>
+</body>
+</html>
