@@ -1,62 +1,32 @@
 # BeforeYouPost
 
-A browser extension that adds **behavioral friction** when you’re about to post angry or regrettable messages online. It warns you on Facebook, Messenger, and Reddit so you can pause and choose whether to edit, cancel, or post anyway.
+A browser extension that gives you a moment to pause before you post. When you’re about to send something that sounds angry or that you might regret, it shows a short warning so you can edit, cancel, or post anyway.
 
 ## How it works
 
-- When you click **Post**, **Send**, **Comment**, or **Reply** on a supported site, the extension checks the text you wrote.
-- If it looks angry or like something you might regret (strong language, all caps, regret phrases, etc.), a small modal appears: **“Before you post”**.
+- On supported sites, when you click **Post**, **Send**, **Comment**, or **Reply** (or press Enter to send), the extension checks what you wrote.
+- If it looks heated or regret-prone (strong language, all caps, “I might regret this” style phrases), a small **“Before you post”** window appears.
 - You can:
-  - **Edit message** – go back to the input and change it
+  - **Edit message** – go back and change your text
   - **Don’t post** – cancel and nothing is sent
-  - **Post anyway** – send it as usual
+  - **Post anyway** – send it as you intended
 
-Detection is done **locally** in the browser (keyword and pattern rules, no external API). No text is sent to any server.
+Everything runs **on your device**. No message text is sent to any server.
 
-## Supported sites (initial test)
+## Where it works
 
-- **Facebook** – posts and comments
-- **Messenger** – chat messages
-- **Reddit** – comments and posts
+- **Facebook** – posts and comments  
+- **Messenger** – chat messages (including Messenger on Facebook)  
+- **Reddit** – comments and posts  
+- **YouTube** – comments  
 
-## Install (Chrome / Edge)
+## How to install (Chrome or Edge)
 
-1. Clone or download this folder.
-2. Open the browser:
-   - **Chrome:** `chrome://extensions` → turn on **Developer mode** → **Load unpacked** → select the `BeforeYouPost` folder.
-   - **Edge:** `edge://extensions` → **Developer mode** → **Load unpacked** → select the `BeforeYouPost` folder.
-3. Go to Facebook, Messenger, or Reddit and try posting something that includes strong or emotional language (e.g. “I hate this” or “I’m so done”) to see the warning.
-
-## Optional: add icons
-
-To show a custom icon in the toolbar:
-
-1. Create an `icons` folder inside the project.
-2. Add PNGs: `icon16.png` (16×16), `icon48.png` (48×48), `icon128.png` (128×128).
-3. In `manifest.json`, add:
-
-```json
-"icons": {
-  "16": "icons/icon16.png",
-  "48": "icons/icon48.png",
-  "128": "icons/icon128.png"
-}
-```
-
-If you skip this, the browser will use its default extension icon.
-
-## Project layout
-
-- `manifest.json` – Extension manifest (Manifest V3).
-- `content.js` – Runs on Facebook, Messenger, Reddit; intercepts post/send and shows the warning when needed.
-- `lib/detector.js` – Local “anger/regret” detection (keywords + simple rules).
-- `lib/modal.js` – Builds and shows the “Before you post” modal.
-- `styles/modal.css` – Modal styling.
-
-## Customization
-
-- **Sensitivity:** In `lib/detector.js`, adjust `MIN_LENGTH`, `MAX_CAPS_RATIO`, `EXCLAMATION_THRESHOLD`, or the word/phrase lists to make warnings more or less frequent.
-- **Sites:** In `manifest.json` and `content.js`, add more `matches` and host checks to support other sites (e.g. Twitter/X, LinkedIn).
+1. Download or clone this repo and unzip it if needed.
+2. Open your browser:
+   - **Chrome:** go to `chrome://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the `BeforeYouPost` folder.
+   - **Edge:** go to `edge://extensions`, turn on **Developer mode**, click **Load unpacked**, and choose the `BeforeYouPost` folder.
+3. The extension is now on. Try writing something like “I hate this” or “I’m so done” on Reddit or YouTube and hit send – you should see the warning.
 
 ## License
 
